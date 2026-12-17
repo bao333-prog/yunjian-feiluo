@@ -214,15 +214,23 @@ function renderPet(){
   </div>`;
   $('page').querySelectorAll('.pet-action').forEach(b => b.addEventListener('click', () => {
     const a = b.dataset.act;
+    const fx = { happy:'fx-happy', shy:'fx-shy', stretch:'fx-stretch', yawn:'fx-yawn', read:'fx-read', signature:'fx-signature' }[a];
     if (a === 'quote'){ $('pet-bubble').textContent = nextQuote(); }
-    else if (a === 'chat'){ switchTab('chat'); }
-    else if (a === 'happy'){ $('pet-bubble').textContent = '嗯！今天也要加油呀～'; }
-    else if (a === 'shy'){ $('pet-bubble').textContent = '被你盯着看，我有点不好意思啦…'; }
-    else if (a === 'stretch'){ $('pet-bubble').textContent = '伸展一下，精神满满！'; }
-    else if (a === 'yawn'){ $('pet-bubble').textContent = '有点困了呢…要先照顾好自己哦。'; }
-    else if (a === 'read'){ $('pet-bubble').textContent = '读懂一页，比匆忙翻过十页更接近答案。'; }
-    else if (a === 'signature'){ $('pet-bubble').textContent = '星轨指引，我们总会再次相遇 ✨'; }
-    const img = $('pet-img'); img.animate([{transform:'scale(1)'},{transform:'scale(1.05)'},{transform:'scale(1)'}], {duration:420, easing:'ease'});
+    else if (a === 'chat'){ switchTab('chat'); return; }
+    else if (a === 'happy'){ $('pet-bubble').textContent = '嗯！今天也要加油呀～'; toast('😊 开心'); }
+    else if (a === 'shy'){ $('pet-bubble').textContent = '被你盯着看，我有点不好意思啦…'; toast('😳 害羞'); }
+    else if (a === 'stretch'){ $('pet-bubble').textContent = '伸展一下，精神满满！'; toast('🤸 伸懒腰'); }
+    else if (a === 'yawn'){ $('pet-bubble').textContent = '有点困了呢…要先照顾好自己哦。'; toast('🥱 打哈欠'); }
+    else if (a === 'read'){ $('pet-bubble').textContent = '读懂一页，比匆忙翻过十页更接近答案。'; toast('📖 翻书'); }
+    else if (a === 'signature'){ $('pet-bubble').textContent = '星轨指引，我们总会再次相遇 ✨'; toast('✨ 招牌动作'); }
+    const img = $('pet-img');
+    if (fx){
+      img.classList.remove('fx-happy','fx-shy','fx-stretch','fx-yawn','fx-read','fx-signature');
+      void img.offsetWidth; /* 重触发动画 */
+      img.classList.add(fx);
+    } else if (img.classList.contains('fx-happy')) {
+      void img.offsetWidth; img.classList.remove('fx-happy'); img.classList.add('fx-happy');
+    }
   }));
 }
 
